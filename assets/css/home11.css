@@ -1,0 +1,637 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #f9f9f9;
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* Header and Navigation */
+header {
+    height: 100vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('../css/images/bike.png');
+    /* background: url('../css/images/bike.png') no-repeat center/cover; */
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    transition: background-color 0.3s;
+}
+
+/* Add this for a solid background when scrolling */
+nav.scrolled {
+    background-color: #2c3e50;
+    position: fixed;
+    padding: 15px 5%;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.logo {
+    color: white;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    align-items: center;
+}
+
+nav ul li {
+    margin-left: 25px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 15px;
+    border-radius: 20px;
+    transition: all 0.3s;
+}
+
+nav ul li a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+nav ul li a.active {
+    background-color: #f1c40f;
+    color: #2c3e50;
+}
+
+.login-btn {
+    background-color: transparent;
+    border: 2px solid #f1c40f;
+    color: #f1c40f !important;
+    font-weight: 600;
+}
+
+.login-btn:hover {
+    background-color: #f1c40f;
+    color: #2c3e50 !important;
+}
+
+/* Banner Content */
+.banner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    width: 90%;
+    max-width: 800px;
+}
+
+.banner h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.7);
+    letter-spacing: 1px;
+}
+
+.banner h2 {
+    font-size: 2rem;
+    font-weight: 500;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.banner .btn {
+    display: inline-block;
+    background-color: #f1c40f;
+    color: #2c3e50;
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.banner .btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* User info and logout button styles */
+.user-info {
+    display: flex;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 8px 15px !important;
+    color: white !important;
+    font-weight: 500 !important;
+}
+
+.user-info:before {
+    content: "\f007";
+    font-family: "Font Awesome 6 Free";
+    margin-right: 8px;
+    font-weight: 900;
+}
+
+.logout-btn {
+    color: white !important;
+    background-color: rgba(231, 76, 60, 0.8);
+    font-weight: 500 !important;
+}
+
+.logout-btn:hover {
+    background-color: #e74c3c !important;
+    color: white !important;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .banner h1 {
+        font-size: 2.8rem;
+    }
+    
+    .banner h2 {
+        font-size: 1.6rem;
+    }
+}
+
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        padding: 15px 20px;
+        background-color: #2c3e50;
+    }
+    
+    .logo {
+        margin-bottom: 15px;
+    }
+    
+    nav ul {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    nav ul li {
+        margin: 5px 8px;
+    }
+    
+    .banner {
+        top: 55%;
+    }
+    
+    .banner h1 {
+        font-size: 2.2rem;
+    }
+    
+    .banner h2 {
+        font-size: 1.4rem;
+    }
+}
+
+@media (max-width: 480px) {
+    nav ul li a {
+        padding: 6px 10px;
+        font-size: 14px;
+    }
+    
+    .banner h1 {
+        font-size: 1.8rem;
+    }
+    
+    .banner h2 {
+        font-size: 1.2rem;
+    }
+    
+    .banner .btn {
+        padding: 10px 20px;
+        font-size: 16px;
+    }
+}
+
+/* Animation for the banner content */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.banner h1 {
+    animation: fadeIn 1s ease-out 0.3s forwards;
+    opacity: 0;
+}
+
+.banner h2 {
+    animation: fadeIn 1s ease-out 0.6s forwards;
+    opacity: 0;
+}
+
+.banner .btn {
+    animation: fadeIn 1s ease-out 0.9s forwards;
+    opacity: 0;
+}
+
+
+
+/* Featured Bikes Section */
+.featured-bikes {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.featured-bikes h2 {
+    font-size: 34px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* Bike Card Styling */
+.bike-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 20px;
+    gap: 20px;
+}
+
+.bike-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    width: 330px;
+    height: 380px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bike-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    
+}
+
+.bike-card img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.bike-card .price {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin-top: 10px;
+}
+
+.bike-card .availability {
+    color: #28a745;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.bike-card .btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #ffd700;
+    color: #333;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.bike-card .btn:hover {
+    background: #ff9800;
+}
+.offers-slider {
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+  }
+  .offers-slider h2{
+    text-align: center;
+  }
+  
+  .slider-container {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+
+  
+  .slider {
+    display: flex;
+    transition: transform 0.5s ease;
+  }
+  
+  .slide {
+    min-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+  }
+  
+  @media (min-width: 768px) {
+    .slide {
+      flex-direction: row;
+      gap: 2rem;
+    }
+  }
+  
+  .slide img {
+    width: 100%;
+    max-width: 400px;
+    border-radius: var(--border-radius);
+    object-fit: cover;
+  }
+  
+  .offer-content {
+    padding: 1.5rem;
+    flex: 1;
+  }
+  
+  .offer-content h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--dark-color);
+  }
+  
+  .offer-content p {
+    margin-bottom: 1.5rem;
+    color: #555;
+  }
+  
+  .coupon-code {
+    background-color: #f0f7ff;
+    border: 1px dashed var(--primary-color);
+    border-radius: var(--border-radius);
+    padding: 0.8rem;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+  }
+  
+  .coupon-code strong {
+    color: var(--primary-color);
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+  }
+  
+  .offer-btn {
+    background-color: var(--accent-color);
+  }
+  
+  .offer-btn:hover {
+    background-color: #e67e22;
+  }
+  
+  .slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: all 0.3s ease;
+  }
+  
+  .slider-btn:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+  }
+  
+  .prev {
+    left: 10px;
+  }
+  
+  .next {
+    right: 10px;
+  }
+  
+  /* Responsive Adjustments */
+  @media (max-width: 768px) {
+    .bike-list {
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    }
+    
+    .slide img {
+      margin-bottom: 1rem;
+    }
+    
+    .slider-btn {
+      width: 35px;
+      height: 35px;
+    }
+  }
+  
+ 
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  .slide {
+    animation: fadeIn 0.5s ease;
+  }
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .slide img {
+        height: 300px;
+    }
+    
+    .offer-content h3 {
+        font-size: 20px;
+    }
+    
+    .offer-content p {
+        font-size: 14px;
+    }
+}
+.social-media {
+    margin-top: 20px;
+    text-align: center;
+  }
+
+  .social-link {
+    margin: 0 15px;
+    text-decoration: none;
+    color: #333;
+    font-size: 18px;
+    display: inline-block;
+    transition: color 0.3s, transform 0.3s;
+  }
+
+  .social-link i {
+    margin-right: 8px;
+  }
+
+  /* Hover effect */
+  .social-link:hover {
+    color: #c5c7ca;
+    transform: scale(1.1);  
+  }
+@media (max-width: 480px) {
+    .slide img {
+        height: 250px;
+    }
+    
+    .slider-btn {
+        font-size: 18px;
+        padding: 8px 12px;
+    }
+}
+
+/* How It Works */
+.how-it-works {
+    padding: 60px 20px;
+    background-color: #2c3e50;
+    color: white;
+    border-radius: 0;
+    margin-bottom: 0;
+}
+
+.how-it-works h2 {
+    color: white;
+    text-align: center;
+}
+
+.how-it-works h2:after {
+    background: linear-gradient(to right, #f1c40f, #e74c3c);
+}
+
+.steps {
+    display: flex;
+    padding-top: 50px;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    max-width: 1200px;
+    margin: 0 auto 60px;
+}
+
+.step {
+    flex: 1;
+    min-width: 250px;
+    text-align: center;
+    padding: 30px;
+    margin: 0 15px 30px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    transition: transform 0.3s;
+}
+
+.step:hover {
+    transform: translateY(-10px);
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.step h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+    color: #f1c40f;
+}
+
+.social-media {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.social-link {
+    display: inline-block;
+    margin: 0 15px;
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.social-link:hover {
+    color: #f1c40f;
+}
+
+.social-link i {
+    margin-right: 5px;
+}
+
+
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .bike-list {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+    
+    .steps {
+        flex-direction: column;
+    }
+    
+    .step {
+        margin-bottom: 30px;
+    }
+    
+    section h2 {
+        font-size: 28px;
+    }
+    
+    .slide img {
+        height: 300px;
+    }
+    
+    .offer-content h3 {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    section {
+        padding: 40px 0;
+    }
+    
+    .bike-card img {
+        height: 180px;
+    }
+    
+    .slider-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+    
+    .social-link {
+        display: block;
+        margin: 15px 0;
+    }
+}
